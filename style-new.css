@@ -2335,3 +2335,31 @@ section { padding: clamp(64px, 8vw, 104px) 0; }
     .timeline-item::before { left: 0; margin-left: 0; top: 8px; }
     .timeline-box { padding: 32px 0 0; }
 }
+
+/* ---------- Phone refinements ---------- */
+/* Booking pop-up: allow scrolling when taller than the screen */
+.modal { overflow-y: auto; -webkit-overflow-scrolling: touch; overscroll-behavior: contain; }
+
+@media screen and (max-width: 768px) {
+    /* Menu drops from the bottom of the header instead of tucking under it */
+    .nav-center { top: 60px; }
+    .nav-center .nav-list { width: 100%; align-items: center; }
+    .nav-center .nav-link { display: inline-block; padding: 0.5rem 1rem; }
+
+    /* Bigger tap target for the theme switch */
+    .mobile-theme-toggle { width: 40px; height: 40px; }
+
+    /* Booking pop-up: both vehicle choices fit on one screen */
+    .modal-content { margin: 76px auto 24px; padding: 1.75rem 1rem 1.25rem; }
+    .modal-content h2 { font-size: 1.35rem; margin-bottom: 0.5rem; padding: 0 2rem; }
+    .modal-content > p { font-size: 0.92rem; margin-bottom: 1.25rem; }
+    .booking-options { grid-template-columns: 1fr 1fr; gap: 0.75rem; margin-top: 0; }
+    .booking-option { padding: 1rem 0.65rem; }
+    .vehicle-img { width: 100%; max-width: 120px; }
+    .booking-option h3 { margin-bottom: 0.35rem; }
+    .booking-option p { font-size: 0.8rem; margin-bottom: 1rem; }
+    .booking-btn { padding: 12px 8px; font-size: 0.92rem; }
+
+    /* Contact card links: easier to tap */
+    .contact-card a { display: inline-block; padding: 8px 4px; }
+}
