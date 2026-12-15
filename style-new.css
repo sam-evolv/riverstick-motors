@@ -2013,7 +2013,9 @@ a:focus {
     --transition: all 0.35s var(--ease);
 }
 
-[data-theme="dark"] {
+/* html[...] so these always win over the :root values above */
+html[data-theme="dark"] {
+    --bg-color: #4B0C0C;
     --line: rgba(212, 175, 55, 0.15);
     --section-bg: #420A0A;
     --card-bg: rgba(255, 255, 255, 0.035);
@@ -2374,3 +2376,21 @@ section { padding: clamp(64px, 8vw, 104px) 0; }
         order: 3;
     }
 }
+
+/* ---------- Readability: deeper gold for text on light backgrounds (light mode only) ---------- */
+html[data-theme="light"] .hero-title,
+html[data-theme="light"] .services .section-title,
+html[data-theme="light"] .services h3,
+html[data-theme="light"] .how-it-works .section-title,
+html[data-theme="light"] .how-it-works h3,
+html[data-theme="light"] .about h2,
+html[data-theme="light"] .stat-number {
+    color: #9A7419;
+}
+html[data-theme="light"] .hero .btn-secondary {
+    color: #8C6914;
+    border-color: #B8922A;
+}
+html[data-theme="light"] .hero .btn-secondary:hover { color: #4B0C0C; border-color: #D4AF37; }
+html[data-theme="light"] .services h3,
+html[data-theme="light"] .how-it-works h3 { color: #8C6914; }
