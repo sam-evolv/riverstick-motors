@@ -2363,3 +2363,14 @@ section { padding: clamp(64px, 8vw, 104px) 0; }
     /* Contact card links: easier to tap */
     .contact-card a { display: inline-block; padding: 8px 4px; }
 }
+
+/* ---------- Phone header: logo left, menu button right ---------- */
+@media screen and (max-width: 768px) {
+    .nav-toggle {
+        position: static !important;
+        transform: none !important;
+        margin-left: auto;
+        margin-right: -6px;
+        order: 3;
+    }
+}
