@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark">
+<html lang="en" data-theme="light">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -10,6 +10,9 @@
     
     <!-- Mobile Optimization -->
     <meta name="theme-color" content="#4B0C0C">
+    <meta name="color-scheme" content="light dark">
+    <!-- Match the visitor's device light/dark setting (runs before paint to avoid a flash) -->
+    <script>(function(){try{var m=window.matchMedia('(prefers-color-scheme: dark)');document.documentElement.setAttribute('data-theme',m.matches?'dark':'light');}catch(e){}})();</script>
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="default">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
@@ -27,7 +30,7 @@
     <link rel="dns-prefetch" href="//fonts.gstatic.com">
     
     <!-- Preload critical resources with error handling -->
-    <link rel="preload" href="style-new.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'" onerror="this.href='style-new.css';this.rel='stylesheet'">
+    <link rel="preload" href="style-new.min.css?v=20261215f" as="style" onload="this.onload=null;this.rel='stylesheet'" onerror="this.href='style-new.css?v=20261215f';this.rel='stylesheet'">
     <link rel="preload" href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" as="style">
     <link rel="preload" as="image" href="truck-golden-hour.webp" type="image/webp" fetchpriority="high" onerror="this.href='truck-golden-hour.png'">
     
@@ -41,9 +44,9 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
     
     <!-- Custom CSS with fallback -->
-    <link rel="stylesheet" href="style-new.min.css" onerror="this.href='style-new.css'">
+    <link rel="stylesheet" href="style-new.min.css?v=20261215f" onerror="this.href='style-new.css?v=20261215f'">
     <noscript>
-        <link rel="stylesheet" href="style-new.css">
+        <link rel="stylesheet" href="style-new.css?v=20261215f">
     </noscript>
     
     <!-- Google Site Verification - Updated 2025-08-11 -->
@@ -182,11 +185,6 @@
                     <span class="nav-toggle-icon"></span>
                 </button>
                 
-                <!-- Mobile theme toggle -->
-                <button id="mobile-theme-toggle" class="mobile-theme-toggle" title="Toggle dark mode">
-                    <i class="fas fa-moon" id="mobile-theme-icon"></i>
-                </button>
-                
                 <!-- Center Navigation menu -->
                 <div class="nav-center" id="nav-center">
                     <ul class="nav-list">
@@ -200,9 +198,6 @@
                 
                 <!-- Right side controls -->
                 <div class="nav-menu" id="nav-menu">
-                    <button class="theme-toggle" id="theme-toggle" title="Toggle dark mode">
-                        <i class="fas fa-moon" id="theme-icon"></i>
-                    </button>
                     <a href="javascript:void(0);" onclick="openModal()" class="btn btn-primary nav-cta">Book Now</a>
                 </div>
             </div>
@@ -574,7 +569,7 @@
             </div>
             
             <div class="footer-bottom">
-                <p>&copy; 2025 Riverstick Motors CVR Testing Centre. All rights reserved.</p>
+                <p>&copy; <span id="footer-year">2026</span> Riverstick Motors CVR Testing Centre. All rights reserved.</p>
                 <div class="donworth-attribution">
                     <a href="https://donworthstudio.ie/" target="_blank" rel="noopener noreferrer" class="donworth-link">
                         <span>Designed &amp; Developed by Donworth Studio</span>
@@ -787,10 +782,7 @@
     <script src="modal-functions.min.js" onerror="console.log('Modal functions not loaded')"></script>
     
     <!-- Load main script with defer and fallback -->
-    <script src="script.min.js" defer onerror="this.src='script.js';console.log('Loading fallback script')"></script>
-    
-    <!-- Load theme toggle script -->
-    <script src="theme-toggle.js" defer onerror="console.log('Theme toggle not loaded')"></script>
+    <script src="script.min.js?v=20261215f" defer onerror="this.src='script.js?v=20261215f';console.log('Loading fallback script')"></script>
     
     <!-- Header visibility fix -->
     <script src="header-fix.js" defer onerror="console.log('Header fix not loaded')"></script>
@@ -819,6 +811,8 @@
         }
     </script>
     
+    <script>var fy=document.getElementById('footer-year');if(fy)fy.textContent=new Date().getFullYear();</script>
+
     <!-- Structured Data -->
     <script type="application/ld+json">
     {
